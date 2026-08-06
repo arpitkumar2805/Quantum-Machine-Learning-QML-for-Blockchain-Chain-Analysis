@@ -1,6 +1,38 @@
 # Quantum Machine Learning (QML) for Blockchain Analysis ⚡
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![PennyLane](https://img.shields.io/badge/quantum-PennyLane-purple.svg)](https://pennylane.ai/)
+[![Flask](https://img.shields.io/badge/backend-Flask-green.svg)](https://flask.palletsprojects.com/)
+[![LLM Powered](https://img.shields.io/badge/AI-Groq%20LLaMA%203.3-orange.svg)](https://groq.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A complete, production-grade **Quantum Machine Learning & Blockchain Security** web application for detecting fraudulent Ethereum transaction patterns. This project combines a **PennyLane Quantum Kernel Support Vector Machine (QSVM)**, a **Random Forest classical baseline**, a **Flask REST API**, an **Interactive AI Chat Assistant (powered by Groq LLaMA 3.3)**, and a **Glassmorphism Dark Theme Dashboard UI**.
+
+---
+
+## 📐 System Workflow Architecture
+
+```mermaid
+flowchart TD
+    subgraph Phase1["Phase 1: Classical Data Preparation"]
+        A[Data Acquisition<br/>ethereum_fraud.csv] --> B[Feature Engineering<br/>7 Transaction Attributes]
+        B --> C[Dimensionality Reduction<br/>StandardScaler + 2D PCA]
+    end
+
+    subgraph Phase2["Phase 2: Quantum Processing & Benchmarking"]
+        C --> D[Quantum Encoding<br/>PennyLane 2-Qubit AngleEmbedding]
+        D --> E[QSVM Model Training<br/>Quantum State Fidelity Kernel]
+        C --> F[Classical Baseline<br/>Random Forest Classifier]
+        E --> G[Comparative Benchmarking<br/>Accuracy vs Recall Metrics]
+        F --> G
+    end
+
+    subgraph Phase3["Phase 3: Web Platform & AI Assistant"]
+        G --> H[Flask REST API Server<br/>app.py - 8 Endpoints]
+        H --> I[Glassmorphism UI Dashboard<br/>Single-Page Application]
+        H --> J[Groq LLaMA 3.3 Assistant<br/>Live Project Telemetry Context]
+    end
+```
 
 ---
 
@@ -22,7 +54,7 @@ A complete, production-grade **Quantum Machine Learning & Blockchain Security** 
   - 2D Principal Component Analysis (PCA) to project high-dimensional transaction features into a 2D cluster space.
   - Generates scatter plots distinguishing normal vs. fraudulent clusters.
 
-- **Flask REST API (7 Endpoints)**:
+- **Flask REST API (8 Endpoints)**:
   - `/upload` — Upload custom CSV datasets.
   - `/analyze` — Compute blockchain dataset metrics & correlation matrix.
   - `/preprocess` — Clean data, apply scaling, and compute PCA.
@@ -65,6 +97,13 @@ qml_blockchain_analysis/
 │   ├── script.js              # SPA navigation, async API client, & Chart.js logic
 │   ├── style.css              # Glassmorphism Dark Theme design system
 │   └── graphs/                # Generated visual graph images (.png)
+│       ├── classical_cm.png
+│       ├── correlation_heatmap.png
+│       ├── feature_importance.png
+│       ├── fraud_distribution.png
+│       ├── model_comparison.png
+│       ├── pca_scatter.png
+│       └── volume_distribution.png
 └── templates/
     └── index.html             # Responsive Single-Page Application dashboard UI
 ```
@@ -81,8 +120,8 @@ qml_blockchain_analysis/
 
 ```bash
 # Clone the repository
-git clone https://github.com/thanushree2626/Quantum-Machine-Learning-QML-for-Blockchain-Chain-Analysis.git
-cd Quantum-Machine-Learning-QML-for-Blockchain-Chain-Analysis
+git clone https://github.com/thanushree2626/Quantum-Machine-Learning-for-Blockchain-Chain-Analysis.git
+cd Quantum-Machine-Learning-for-Blockchain-Chain-Analysis
 
 # Create a Python virtual environment
 python3 -m venv venv
@@ -132,13 +171,15 @@ http://localhost:5050
 
 ## 🖼️ Generated Visual Artifacts
 
-- **Fraud Class Distribution** (`fraud_distribution.png`): Breakdown of Normal ($81.04\%$) vs. Fraudulent ($18.96\%$) transactions.
-- **Transaction Volume Trend** (`volume_distribution.png`): Volume trend line plot over transaction samples.
-- **Feature Correlation Heatmap** (`correlation_heatmap.png`): Heatmap matrix evaluating attribute correlations with fraud labels.
-- **2D PCA Scatter Plot** (`pca_scatter.png`): Cluster scatter plot of PCA Component 1 vs 2 (Green = Normal, Red = Fraud).
-- **Confusion Matrix** (`classical_cm.png`): Random Forest decision breakdown matrix.
-- **Feature Importance Ranking** (`feature_importance.png`): Relative importance scores for Ethereum transaction attributes.
-- **Classical vs Quantum Comparison** (`model_comparison.png`): Accuracy comparison bar chart.
+| Artifact Description | Visual Graph Output |
+| :--- | :--- |
+| **Fraud Class Distribution** (`fraud_distribution.png`) | ![Fraud Distribution](static/graphs/fraud_distribution.png) |
+| **Feature Correlation Heatmap** (`correlation_heatmap.png`) | ![Correlation Heatmap](static/graphs/correlation_heatmap.png) |
+| **2D PCA Scatter Plot** (`pca_scatter.png`) | ![2D PCA Scatter Plot](static/graphs/pca_scatter.png) |
+| **Confusion Matrix Heatmap** (`classical_cm.png`) | ![Confusion Matrix](static/graphs/classical_cm.png) |
+| **Feature Importance Ranking** (`feature_importance.png`) | ![Feature Importance](static/graphs/feature_importance.png) |
+| **Model Comparison Bar Chart** (`model_comparison.png`) | ![Model Comparison](static/graphs/model_comparison.png) |
+| **Transaction Volume Trend** (`volume_distribution.png`) | ![Volume Trend](static/graphs/volume_distribution.png) |
 
 ---
 
