@@ -1,0 +1,54 @@
+{
+  "run_id": "classical_20261022T051755Z_cf954233",
+  "accuracy": 89.96,
+  "precision": 73.09,
+  "recall": 74.44,
+  "f1": 73.76,
+  "confusion_matrix": [
+    [
+      1081,
+      74
+    ],
+    [
+      69,
+      201
+    ]
+  ],
+  "roc_auc": 0.9224,
+  "pr_auc": 0.8279,
+  "class_distribution": {
+    "train": {
+      "normal": 4616,
+      "fraud": 1080,
+      "total": 5696
+    },
+    "test": {
+      "normal": 1155,
+      "fraud": 270,
+      "total": 1425
+    }
+  },
+  "training_duration_seconds": 1.6658,
+  "inference_duration_seconds": 0.0098,
+  "dataset_size": {
+    "rows_before_cleaning": 9841,
+    "rows_after_cleaning": 7121,
+    "train_rows": 5696,
+    "test_rows": 1425
+  },
+  "pca_variance_ratio": 50.78,
+  "decision_threshold": 0.4816,
+  "decision_threshold_method": "Threshold chosen to maximize F2 (recall weighted 2x precision) on 3-fold cross-validated out-of-fold probabilities from the training fold only.",
+  "hyperparameters": {
+    "class_weight": "balanced_subsample",
+    "max_depth": null,
+    "min_samples_leaf": 4
+  },
+  "cv_f2_score": {
+    "mean": 0.7115,
+    "std": 0.0229,
+    "folds": 3
+  },
+  "cm_graph_url": "/static/graphs/classical_cm.png",
+  "fi_graph_url": "/static/graphs/feature_importance.png"
+}

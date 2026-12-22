@@ -5,3 +5,13 @@ scikit-learn
 pennylane
 matplotlib
 seaborn
+requests
+python-dotenv
+pytest
+joblib
+shap
+web3
+certifi
+flask-cors
+flask-limiter
+pytest-cov

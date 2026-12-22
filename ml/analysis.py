@@ -25,10 +25,9 @@ def analyze_blockchain_data(df):
     
     # Key numeric features for correlation & distribution
     feature_candidates = [
-        'val_in', 'val_out', 'sent_tnx', 'received_tnx', 
-        'avg val sent', 'avg val received', 'avg gas received',
+        'val_in', 'val_out', 'sent_tnx', 'received_tnx',
+        'avg val sent', 'avg val received',
         'total Ether sent', 'total ether received', 'Sent tnx', 'Received Tnx',
-        'avg val sent', 'avg val received'
     ]
     
     num_cols = [col for col in feature_candidates if col in df.columns]

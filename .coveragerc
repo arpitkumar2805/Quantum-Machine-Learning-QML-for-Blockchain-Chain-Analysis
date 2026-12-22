@@ -1,0 +1,17 @@
+[run]
+source =
+    routes
+    services
+    ml
+    storage
+    utils
+    schemas
+    config
+    app
+omit =
+    */tests/*
+    */venv/*
+
+[report]
+skip_empty = True
+show_missing = True

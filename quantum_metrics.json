@@ -1,0 +1,48 @@
+{
+  "run_id": "quantum_20261022T051802Z_95f7cfa0",
+  "experiment_type": "Quantum Kernel Experiment",
+  "model_name": "Wallet Risk Classifier",
+  "accuracy": 60.0,
+  "precision": 55.56,
+  "recall": 100.0,
+  "f1": 71.43,
+  "confusion_matrix": [
+    [
+      5,
+      20
+    ],
+    [
+      0,
+      25
+    ]
+  ],
+  "roc_auc": 0.7216,
+  "pr_auc": 0.7412,
+  "class_distribution": {
+    "train": {
+      "normal": 100,
+      "fraud": 100,
+      "total": 200
+    },
+    "test": {
+      "normal": 25,
+      "fraud": 25,
+      "total": 50
+    }
+  },
+  "training_duration_seconds": 0.001,
+  "kernel_train_matrix_duration_seconds": 13.2073,
+  "kernel_test_matrix_duration_seconds": 3.3109,
+  "inference_duration_seconds": 0.0149,
+  "dataset_size": {
+    "classical_train_pool": 5696,
+    "classical_test_pool": 1425,
+    "quantum_train_subsample": 200,
+    "quantum_test_subsample": 50
+  },
+  "classical_accuracy_for_comparison": 89.96,
+  "class_balance_note": "The quantum train/test subsample is class-balanced (~50/50 fraud/legitimate), not proportional to the real ~19-22% fraud prevalence the classical model's test fold uses \u2014 so classical_accuracy_for_comparison and this run's accuracy are evaluated against different class priors and are NOT a like-for-like comparison. Precision/recall/F1 are less prior-sensitive and are the fairer numbers to compare between the two models.",
+  "circuit_diagram": "0: \u2500\u2500RY(-0.18)\u2500\u2500RY(-0.20)\u2020\u2500\u2524 \u256dProbs\n1: \u2500\u2500RY(-0.07)\u2500\u2500RY(-0.08)\u2020\u2500\u2524 \u2570Probs",
+  "comparison_graph_url": "/static/graphs/model_comparison.png",
+  "decision_score_note": "decision_function output is an uncalibrated SVM margin distance, not a calibrated probability \u2014 no probability calibration (e.g. Platt scaling) has been fit for this model."
+}

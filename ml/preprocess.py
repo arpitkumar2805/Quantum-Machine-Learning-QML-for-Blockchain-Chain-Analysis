@@ -8,10 +8,14 @@ import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 
+from services.feature_service import FEATURE_NAMES
+from services.dataset_validation_service import validate_dataset
+from utils.thread_safe_cache import ThreadSafeCache
+
 GRAPHS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static', 'graphs')
 
 # Global cache for processed data
-processed_cache = {
+processed_cache = ThreadSafeCache({
     'df_cleaned': None,
     'X_scaled': None,
     'X_pca': None,
@@ -19,12 +23,7 @@ processed_cache = {
     'scaler': None,
     'pca': None,
     'features': None
-}
-
-FEATURE_NAMES = [
-    'val_in', 'val_out', 'sent_tnx', 'received_tnx', 
-    'avg val sent', 'avg val received', 'avg gas received'
-]
+})
 
 def preprocess_dataset(df):
     global processed_cache
@@ -32,44 +31,22 @@ def preprocess_dataset(df):
     
     rows_before = len(df)
     
-    # Cleaning steps
+    # Cleaning steps: drop rows with missing values rather than fabricating
+    # them. This is a row-level cleaning decision, not a fallback for
+    # missing feature columns (see dataset_validation_service for that).
     df_clean = df.dropna().copy()
     df_clean = df_clean.drop_duplicates()
     rows_after = len(df_clean)
-    
-    # Map raw dataset columns to standardized target names
-    column_mapping = {
-        'total ether received': 'val_in',
-        'total Ether sent': 'val_out',
-        'Sent tnx': 'sent_tnx',
-        'Received Tnx': 'received_tnx',
-        'avg val sent': 'avg val sent',
-        'avg val received': 'avg val received',
-        'min value received': 'avg gas received' # sensible surrogate fallback
-    }
-    
-    # Rename columns if found in dataset
-    for col_raw, col_target in column_mapping.items():
-        if col_raw in df_clean.columns and col_target not in df_clean.columns:
-            df_clean[col_target] = df_clean[col_raw]
-            
-    # Check target FLAG column
-    flag_col = 'FLAG' if 'FLAG' in df_clean.columns else 'flag'
-    if flag_col not in df_clean.columns:
-        # Fallback: assume last column or default 0
-        df_clean['FLAG'] = 0
-        flag_col = 'FLAG'
-        
-    # Ensure all 7 requested features exist
-    for f in FEATURE_NAMES:
-        if f not in df_clean.columns:
-            df_clean[f] = 0.0
+
+    # Strict schema validation: raises DatasetValidationError if the label
+    # column is missing/single-class, or if required feature columns are
+    # missing or non-numeric. No zero-fallback, no invented labels/features.
+    flag_col, df_clean = validate_dataset(df_clean)
 
     X = df_clean[FEATURE_NAMES].copy()
-    # Convert all to numeric
     for f in FEATURE_NAMES:
-        X[f] = pd.to_numeric(X[f], errors='coerce').fillna(0.0)
-        
+        X[f] = pd.to_numeric(X[f], errors='raise')
+
     y = df_clean[flag_col].astype(int).values
 
     # Step 3: StandardScaler normalization
@@ -103,25 +80,38 @@ def preprocess_dataset(df):
     ax.legend(facecolor='#12121a', edgecolor='#374151', labelcolor='#f3f4f6')
     
     plt.tight_layout()
-    pca_plot_path = os.path.join(GRAPHS_DIR, 'pca_scatter.png')
+    # Deliberately a DIFFERENT filename from ml/classical.py's leakage-safe,
+    # train-fold-only 'pca_scatter.png' — this preview fits PCA on the
+    # whole dataset (no train/test split at all, by design, since this is
+    # just a preprocessing-tab visualization). The two must never share a
+    # filename: doing so let this one silently overwrite the honest plot
+    # with no on-screen indication of which version was actually showing.
+    pca_plot_path = os.path.join(GRAPHS_DIR, 'pca_scatter_whole_dataset.png')
     plt.savefig(pca_plot_path, dpi=150, bbox_inches='tight', facecolor='#0a0a0f')
     plt.close('all')
 
     # Update global cache
-    processed_cache['df_cleaned'] = df_clean
-    processed_cache['X_scaled'] = X_scaled
-    processed_cache['X_pca'] = X_pca
-    processed_cache['y'] = y
-    processed_cache['scaler'] = scaler
-    processed_cache['pca'] = pca
-    processed_cache['features'] = FEATURE_NAMES
+    processed_cache.update({
+        'df_cleaned': df_clean,
+        'X_scaled': X_scaled,
+        'X_pca': X_pca,
+        'y': y,
+        'scaler': scaler,
+        'pca': pca,
+        'features': FEATURE_NAMES,
+    })
 
     return {
         'rows_before': rows_before,
         'rows_after': rows_after,
         'features_selected': FEATURE_NAMES,
         'pca_variance_ratio': round(var_explained, 2),
-        'graph_url': '/static/graphs/pca_scatter.png'
+        'graph_url': '/static/graphs/pca_scatter_whole_dataset.png',
+        'graph_note': (
+            'PCA fit on the whole dataset for this preview (no train/test split) — not the '
+            'leakage-safe, train-fold-only PCA the classical model actually trains on '
+            '(that one is shown on the Classical Baseline tab).'
+        ),
     }
 
 def get_processed_data():
